@@ -31,6 +31,15 @@ class CalendarXDelegate: NSObject & NSApplicationDelegate {
 
     private var menubarController: MenubarController?
 
+    private enum Key: UInt16 {
+        case escape = 53
+        case space  = 49
+        case up     = 126
+        case down   = 125
+        case left   = 123
+        case right  = 124
+    }
+
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSRunningApplication
             .runningApplications(withBundleIdentifier: Bundle.identifier)
@@ -47,10 +56,11 @@ class CalendarXDelegate: NSObject & NSApplicationDelegate {
         let dialog = Dialog()
         let authorizer = Authorizer()
         let updater = Updater(appStore: appStore)
+        let viewModel = MainViewModel()
 
         bootstrap(calendarStore: calendarStore, authorizer: authorizer, updater: updater)
 
-        let rootScreen = RootScreen(updater: updater)
+        let rootScreen = RootScreen(updater: updater, viewModel: viewModel)
             .environment(\.authorizer, authorizer)
             .environmentObject(appStore)
             .environmentObject(menubarStore)
@@ -59,8 +69,23 @@ class CalendarXDelegate: NSObject & NSApplicationDelegate {
             .environmentObject(dialog)
         let popover = MenubarPopover(router, rootScreen: rootScreen)
 
+    
         menubarController = MenubarController(appStore: appStore, menubarStore: menubarStore, popover: popover)
 
+        _ = NSEvent.addLocalMonitorForEvents(matching: .keyDown) {event in
+        
+            guard let key = Key(rawValue: event.keyCode), calendarStore.keyboardShortcut else { return event }
+            switch key {
+            case .escape: dialog.isPresented ? dialog.dismiss() : router.popOrNotify(.popoverWillCloseManually)
+            case .space:  viewModel.reset()
+            case .up:     viewModel.lastYear()
+            case .down:   viewModel.nextYear()
+            case .left:   viewModel.lastMonth()
+            case .right:  viewModel.nextMonth()
+            }
+            
+            return event
+        }
     }
 }
 

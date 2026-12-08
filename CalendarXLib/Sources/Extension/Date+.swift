@@ -8,6 +8,7 @@
 import Foundation
 
 extension Date {
+    
     public var isInvalidNextWeekday: Bool {
         let components = DateComponents(
             calendar: .gregorian,

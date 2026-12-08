@@ -17,18 +17,13 @@ struct RootScreen: View {
     @EnvironmentObject
     private var menubarStore: MenubarStore
 
-    private let updater: Updater
-
-    private let mainVM = MainViewModel()
-
-    init(updater: Updater) {
-        self.updater = updater
-    }
-
+    let updater: Updater
+ 
+    let viewModel: MainViewModel
+    
     var body: some View {
         ZStack {
 
-            keyboardShortcuts
             background
             baseScreen
             topScreen
@@ -47,15 +42,6 @@ struct RootScreen: View {
 extension RootScreen {
 
     @ViewBuilder
-    private var keyboardShortcuts: some View {
-        if calendarStore.keyboardShortcut {
-            KeyboardShortcutButton(key: .escape) {
-                dialog.isPresented ? dialog.dismiss() : router.popOrNotify(.popoverWillCloseManually)
-            }
-        }
-    }
-
-    @ViewBuilder
     private var background: some View { appStore.backgroundColor.padding(.top, -15) }
 
     @ViewBuilder
@@ -67,7 +53,7 @@ extension RootScreen {
     @ViewBuilder
     private func screen(from path: Router.Screen) -> some View {
         switch path {
-        case .calendar: MainScreen(viewModel: mainVM)
+        case .calendar: MainScreen(viewModel: viewModel)
         case .settings: SettingsScreen()
         case .date(let appDate, let events, let festivals, let calendar):
             DateScreen(
@@ -140,3 +126,4 @@ extension RootScreen {
         .zIndex(1)
     }
 }
+

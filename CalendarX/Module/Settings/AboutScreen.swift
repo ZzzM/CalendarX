@@ -35,16 +35,19 @@ struct AboutScreen: View {
             Text(Bundle.appName)
                 .font(.title)
                 .bold()
+                .padding(.bottom, 3)
 
-            HStack {
+            HStack(spacing: 3) {
+                
                 Text(L10n.Updater.version)
+                   
                 Text(Bundle.appVersionName)
-
+   
                 image
+                    .font(.caption2)
                     .appForeground(.accentColor)
 
             }
-            .appForeground(.appSecondary)
 
             Spacer()
             Text(Bundle.copyright)
@@ -55,3 +58,4 @@ struct AboutScreen: View {
         .padding()
     }
 }
+

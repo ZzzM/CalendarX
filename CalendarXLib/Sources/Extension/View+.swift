@@ -10,7 +10,6 @@ import WidgetKit
 
 extension View {
 
-
     @ViewBuilder
     public func focusDisabled(_ disabled: Bool = true) -> some View {
         if #available(macOS 14.0, *) {
@@ -30,7 +29,6 @@ extension View {
             foregroundColor(color)
         }
     }
-
 
     @ViewBuilder
     public func preferredLocale(_ locale: Locale) -> some View {
@@ -70,48 +68,25 @@ struct HoverModifier: ViewModifier {
     }
 }
 
-struct ScaleButtonStyle: ButtonStyle {
-    func makeBody(configuration: Self.Configuration) -> some View {
+public struct ScaleButtonStyle: ButtonStyle {
+
+    private var pressedScale: CGFloat = 0.95
+    private var pressedOpacity: Double = 0.8
+    private var animationDuration: Double = 0.1
+
+    public func makeBody(configuration: Self.Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.85 : 1.0)
+            .scaleEffect(configuration.isPressed ? pressedScale : 1.0)
+            .opacity(configuration.isPressed ? pressedOpacity : 1.0)
+            .animation(
+                .easeOut(duration: animationDuration),
+                value: configuration.isPressed
+            )
     }
 }
 
-struct CheckboxStyle: ToggleStyle {
-    private let offsetX: CGFloat = 8
-
-    func makeBody(configuration: Configuration) -> some View {
-        HStack {
-            configuration.label
-
-            Spacer()
-
-            ZStack {
-                Capsule()
-                    .frame(width: 35, height: 20)
-                    .appForeground(configuration.isOn ? .accentColor : .disable)
-                Circle()
-                    .frame(width: 10, height: 10)
-                    .appForeground(.white)
-                    .offset(x: configuration.isOn ? offsetX : -offsetX)
-            }
-        }
-        .onTapGesture {
-            withAnimation {
-                configuration.isOn.toggle()
-            }
-        }
-    }
-}
-
-extension View {
-    public func checkboxStyle() -> some View {
-        toggleStyle(CheckboxStyle())
-    }
-
-    public func scaleStyle() -> some View {
-        buttonStyle(ScaleButtonStyle())
-    }
+extension ButtonStyle where Self == ScaleButtonStyle {
+    public static var scale: Self { .init() }
 }
 
 extension View {

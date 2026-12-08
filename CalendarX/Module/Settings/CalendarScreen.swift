@@ -26,7 +26,6 @@ struct CalendarScreen: View {
     @EnvironmentObject
     private var calendarStore: CalendarStore
 
-
     var body: some View {
         VStack(spacing: 20) {
             TitleView {
@@ -79,25 +78,41 @@ extension CalendarScreen {
             }
         }
 
-        Toggle(isOn: isOn) { Text(L10n.Calendar.showEvents).font(.title3) }
-            .checkboxStyle()
+        Toggle(isOn: isOn) {
+            Text(L10n.Calendar.showEvents)
+                .font(.title3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
     }
 
     private var lunarRow: some View {
-        Toggle(isOn: calendarStore.$showLunar) { Text(L10n.Calendar.showLunar).font(.title3) }
-            .checkboxStyle()
+        Toggle(isOn: calendarStore.$showLunar) {
+            Text(L10n.Calendar.showLunar)
+                .font(.title3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
     }
 
     private var holidaysRow: some View {
-        Toggle(isOn: calendarStore.$showHolidays) { Text(L10n.Calendar.showHolidays).font(.title3) }
-            .checkboxStyle()
+        Toggle(isOn: calendarStore.$showHolidays) {
+            Text(L10n.Calendar.showHolidays)
+                .font(.title3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
     }
 
     private var weekNumbersRow: some View {
-        Toggle(isOn: calendarStore.$showWeekNumbers) { Text(L10n.Calendar.showWeekNumbers).font(.title3) }
-            .checkboxStyle()
+        Toggle(isOn: calendarStore.$showWeekNumbers) {
+            Text(L10n.Calendar.showWeekNumbers)
+                .font(.title3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
     }
-    
+
     private var keyboardShortcutRow: some View {
         Toggle(isOn: calendarStore.$keyboardShortcut) {
             HStack {
@@ -106,7 +121,8 @@ extension CalendarScreen {
                     dialog.popup(.shortcut)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .checkboxStyle()
+        .toggleStyle(.switch)
     }
 }

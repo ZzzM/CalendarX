@@ -56,16 +56,6 @@ struct MainScreen: View {
 
             Spacer()
 
-            if calendarStore.keyboardShortcut {
-
-                KeyboardShortcutButton(key: .leftArrow, action: viewModel.lastMonth)
-                KeyboardShortcutButton(key: .space, action: viewModel.reset)
-                KeyboardShortcutButton(key: .rightArrow, action: viewModel.nextMonth)
-                KeyboardShortcutButton(key: .upArrow, action: viewModel.lastYear)
-                KeyboardShortcutButton(key: .downArrow, action: viewModel.nextYear)
-
-            }
-
             HStack(spacing: calendarStore.showWeekNumbers ? 11.5 : 15.5) {
 
                 ScacleImageButton(image: .leftArrow, action: viewModel.lastMonth)
@@ -90,11 +80,12 @@ struct MainScreen: View {
     private func leading(_ dates: [AppDate], spacing: CGFloat) -> some View {
         VStack(spacing: spacing) {
             Text("#")
+                .font(.headline)
                 .frame(width: 15, height: 30)
                 .appForeground(.accentColor)
             ForEach(dates, id: \.self) {
-                Text($0.weekOfYearString(calendar: calendar))
-                    .font(.system(size: 7, weight: .bold))
+                Text($0.weekOfYear(calendar: calendar))
+                    .font(.footnote.bold())
                     .frame(width: 15, height: 40)
                     .appForeground(.accentColor)
             }
@@ -112,12 +103,15 @@ struct MainScreen: View {
         let showLunar = calendarStore.showLunar
         let defaultColor: Color = appDate.inWeekend ? .appSecondary : .appPrimary
         let inSameMonth = viewModel.date.inSameMonth(as: appDate)
+        
 
         ScacleButton {
             let festivals = festivalStore.all(date: appDate)
             router.push(.date(appDate, events, festivals, calendar))
         } label: {
             ZStack {
+                
+             
                 if appDate.inToday {
                     RoundedRectangle(cornerRadius: 4)
                         .stroke(Color.accentColor, lineWidth: 1)
@@ -138,6 +132,7 @@ struct MainScreen: View {
                         .offset(x: 32, y: 3)
                 }
 
+
                 VStack {
                     Text(appDate.title)
                         .font(.title3.monospacedDigit())
@@ -151,7 +146,10 @@ struct MainScreen: View {
             }
             .opacity(inSameMonth ? 1 : 0.3)
             .sideLength(40)
+            
+  
         }
+        
     }
 }
 
@@ -178,7 +176,8 @@ struct MonthYearPicker: View {
             selection: $date.month,
             isPresented: $isPresentedOfMonth
         ) {
-            Text(date.monthSymbol(locale: locale)).font(.title2).appForeground(tint)
+            Text(date.monthSymbol(locale: locale))
+                .font(.title2).appForeground(tint)
         } itemLabel: {
             Text(date.monthSymbol(index: $0, locale: locale))
         }
@@ -189,7 +188,8 @@ struct MonthYearPicker: View {
             selection: $date.year,
             isPresented: $isPresentedOfYear
         ) {
-            Text(date.year.description).font(.title2).appForeground(tint)
+            Text(date.year.description)
+                .font(.title2).appForeground(tint)
         } itemLabel: {
             Text(String($0))
         }

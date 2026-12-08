@@ -56,9 +56,11 @@ struct MenubarScreen: View {
                     save()
                 }
             }
-            
-            SegmentedPicker(items: MenubarStyle.allCases,
-                            selection: $style) {
+
+            SegmentedPicker(
+                items: MenubarStyle.allCases,
+                selection: $style
+            ) {
                 Text($0.title)
             }
 
@@ -119,10 +121,6 @@ struct IconStyleView: View {
                                     RoundedRectangle(cornerRadius: 5)
                                         .stroke(Color.accentColor, lineWidth: 3)
                                 }
-//
-//                                Text(type.title)
-//                                    .font(.caption2)
-//                                    .offset(y: 1)
 
                                 Image(nsImage: type.nsImage(locale: locale))
                                     .resizable()
@@ -183,12 +181,20 @@ struct DateStyleView: View {
                     onTapGesture: hiddenTagTapped
                 )
 
-                Toggle(isOn: $use24h) { Text(L10n.MenubarStyle.use24).font(.title3) }
-                    .checkboxStyle()
-                    .padding(.top)
+                Toggle(isOn: $use24h) {
+                    Text(L10n.MenubarStyle.use24)
+                        .font(.title3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .toggleStyle(.switch)
+                .padding(.top)
 
-                Toggle(isOn: $showSeconds) { Text(L10n.MenubarStyle.showSeconds).font(.title3) }
-                    .checkboxStyle()
+                Toggle(isOn: $showSeconds) {
+                    Text(L10n.MenubarStyle.showSeconds)
+                        .font(.title3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .toggleStyle(.switch)
             }
         }
     }

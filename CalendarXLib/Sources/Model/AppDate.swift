@@ -11,7 +11,7 @@ public typealias AppDate = Date
 @MainActor
 extension AppDateFormatter {
     private static let shared = AppDateFormatter()
-
+    
     static func monthSymbol(index: Int, locale: Locale) -> String {
         shared.locale = locale
         return shared.shortMonthSymbols[index]
@@ -33,6 +33,13 @@ extension AppDateFormatter {
             ? shared.veryShortWeekdaySymbols[index] : shared.shortWeekdaySymbols[index]
     }
 
+    
+    static func full(date: AppDate, locale: Locale) -> String {
+        shared.locale = locale
+        shared.dateStyle = .full
+        return shared.string(from: date)
+    }
+    
     static func eventTimeline(date: AppDate) -> String {
         shared.locale = .posix
         shared.dateFormat = "yyyy-MM-dd HH:mm"
@@ -117,18 +124,17 @@ extension AppDate {
 
     public var eventTimeline: String { AppDateFormatter.eventTimeline(date: self) }
 
-    public func weekOfYearString(calendar: Calendar) -> String {
+    public func weekOfYear(calendar: Calendar) -> String {
         "\(calendar.component(.weekOfYear, from: self))"
     }
-
-    public func weekOfYearTitle(calendar: Calendar, locale: Locale) -> String {
-        let weekday = AppDateFormatter.weekday(index: weekday - 1, locale: locale)
-        let weekOfYear = weekOfYearString(calendar: calendar)
-        return locale.inChinese
-            ? "第\(weekOfYear)周 \(weekday)" : "Week \(weekOfYear), \(weekday)"
+    
+    public func full(locale: Locale) -> String {
+        AppDateFormatter.full(date: self, locale: locale)
     }
 
-    public func shortWeekday(locale: Locale) -> String { AppDateFormatter.shortWeekday(index: weekday - 1, locale: locale) }
+    public func shortWeekday(locale: Locale) -> String {
+        AppDateFormatter.shortWeekday(index: weekday - 1, locale: locale)
+    }
 
     public func monthSymbol(index: Int = -1, locale: Locale) -> String {
         AppDateFormatter.monthSymbol(index: (index < 0 ? month : index) - 1, locale: locale)

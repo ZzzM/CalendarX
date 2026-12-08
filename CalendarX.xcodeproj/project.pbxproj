@@ -66,7 +66,6 @@
 		98A375322D706BCD00FC7719 /* CalendarXLib in Frameworks */ = {isa = PBXBuildFile; productRef = 9840F83A2C9B320E00826945 /* CalendarXLib */; };
 		98A375332D706BCD00FC7719 /* CalendarXLib in Frameworks */ = {isa = PBXBuildFile; productRef = 9840F8402C9BF16B00826945 /* CalendarXLib */; };
 		98A375342D706BCD00FC7719 /* CalendarXLib in Frameworks */ = {isa = PBXBuildFile; productRef = 9840F8432C9BF1C400826945 /* CalendarXLib */; };
-		98CF9F352D92B661009D9BA9 /* KeyboardShortcutButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98CF9F342D92B661009D9BA9 /* KeyboardShortcutButton.swift */; };
 		98DB9A122D0ED0AC00E6E71E /* CalendarXLib in Frameworks */ = {isa = PBXBuildFile; productRef = 988504492C9B291A003C795A /* CalendarXLib */; };
 		98FD74BD2B49CE420097962A /* LargeWidget+Intent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98FD74BC2B49CE420097962A /* LargeWidget+Intent.swift */; };
 		98FD74BF2B49DBBC0097962A /* LargeWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98FD74BE2B49DBBC0097962A /* LargeWidget.swift */; };
@@ -164,7 +163,6 @@
 		98A3750A2D68D46B00FC7719 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.intentdefinition; name = Base; path = Base.lproj/CalendarXWidget.intentdefinition; sourceTree = "<group>"; };
 		98A3750C2D68D48E00FC7719 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/CalendarXWidget.strings; sourceTree = "<group>"; };
 		98A3750E2D68D48F00FC7719 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/CalendarXWidget.strings"; sourceTree = "<group>"; };
-		98CF9F342D92B661009D9BA9 /* KeyboardShortcutButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcutButton.swift; sourceTree = "<group>"; };
 		98FD74BC2B49CE420097962A /* LargeWidget+Intent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LargeWidget+Intent.swift"; sourceTree = "<group>"; };
 		98FD74BE2B49DBBC0097962A /* LargeWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeWidget.swift; sourceTree = "<group>"; };
 		98FFFC472B2D188F0047B692 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -321,7 +319,6 @@
 		9886FCC02B2CE69A00AE22DC /* Component */ = {
 			isa = PBXGroup;
 			children = (
-				98CF9F342D92B661009D9BA9 /* KeyboardShortcutButton.swift */,
 				9886FCC12B2CE69A00AE22DC /* TitleView.swift */,
 				9886FCC22B2CE69A00AE22DC /* ScacleButtonPicker.swift */,
 				9886FCC32B2CE69A00AE22DC /* ScacleButton.swift */,
@@ -594,7 +591,6 @@
 				9886FCE72B2CE6A400AE22DC /* AppearanceScreen.swift in Sources */,
 				9886FCCA2B2CE69A00AE22DC /* RotationArrow.swift in Sources */,
 				9886FCBE2B2CE3AC00AE22DC /* Updater.swift in Sources */,
-				98CF9F352D92B661009D9BA9 /* KeyboardShortcutButton.swift in Sources */,
 				9886FCFA2B2CE6AA00AE22DC /* MainViewModel.swift in Sources */,
 				984963402D22A5600043E919 /* MenubarIcon.swift in Sources */,
 			);
@@ -1061,7 +1057,7 @@
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
 				kind = exactVersion;
-				version = 2.8.1;
+				version = 2.9.6;
 			};
 		};
 		9886FCB32B2CE1B900AE22DC /* XCRemoteSwiftPackageReference "Schedule" */ = {

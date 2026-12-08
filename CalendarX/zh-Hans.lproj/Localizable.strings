@@ -51,6 +51,13 @@
 "date.allDay" = "全天";
 "date.events" = "日历事件";
 "date.noEvents" = "无日历事件";
+"date.weekOfYear %@" = "第%@周";
+
+"date.yesterday" = "昨天";
+"date.today" = "今天";
+"date.tomorrow" = "明天";
+"date.past %@" = "%@天前";
+"date.future %@" = "%@天后";
 
 "updater.title" = "有新的更新可用 🎉";
 "updater.body" = "版本 %@ 现已可用";

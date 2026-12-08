@@ -9,6 +9,7 @@ import WidgetKit
 
 @main
 struct CalendarXWidgetBundle: WidgetBundle {
+
     @WidgetBundleBuilder
     var body: some Widget {
         LargeWidget()

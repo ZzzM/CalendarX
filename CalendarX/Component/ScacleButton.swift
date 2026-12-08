@@ -16,7 +16,7 @@ struct ScacleButton<Label: View>: View {
 
     var body: some View {
         Button(action: action, label: label)
-            .scaleStyle()
+            .buttonStyle(.scale)
     }
 }
 

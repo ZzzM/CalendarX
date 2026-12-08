@@ -87,11 +87,12 @@ extension LargeWidget {
         private func leading(_ dates: [AppDate], spacing: CGFloat) -> some View {
             VStack(spacing: spacing) {
                 Text("#")
+                    .font(.headline)
                     .frame(width: 15, height: 30)
                     .appForeground(accentColor)
                 ForEach(dates, id: \.self) {
-                    Text($0.weekOfYearString(calendar: calendar))
-                        .font(.system(size: 7, weight: .bold))
+                    Text($0.weekOfYear(calendar: calendar))
+                        .font(.footnote.bold())
                         .frame(width: 15, height: 40)
                         .appForeground(accentColor)
                 }

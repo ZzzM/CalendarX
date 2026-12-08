@@ -86,6 +86,20 @@ public enum L10n {
         public static let allDay = "date.allDay".l10nKey
         public static let events = "date.events".l10nKey
         public static let noEvents = "date.noEvents".l10nKey
+        
+        public static func relativeDays(interval: Int) -> LocalizedStringKey {
+            switch interval {
+            case ..<(-1): "date.past \(String(-interval))"
+            case -1: "date.yesterday"
+            case  0: "date.today"
+            case  1: "date.tomorrow"
+            default: "date.future \(String(interval))"
+            }
+        }
+        
+        public static func weekOfYear(text: String) -> LocalizedStringKey {
+            "date.weekOfYear \(text)"
+        }
     }
 
     @MainActor

@@ -17,13 +17,14 @@ jobs:
      
           
       - name: Rebuild 🚀 
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
-          github-token: ${{ secrets.PERSONAL_TOKEN }}
           script: |
-            github.rest.repos.requestPagesBuild({
+            const response = await github.rest.repos.requestPagesBuild({
               owner: context.repo.owner,
               repo: context.repo.repo,
-            })
+            });
+
+            console.log(`GitHub Pages build requested: ${response.status}`);
 
           

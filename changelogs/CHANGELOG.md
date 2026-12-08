@@ -1,3 +1,19 @@
+## 2.3.8 beta 3 - 2026-12-08
+
+### Added
+- Chinese statutory holidays in 2027 by @lanjuzi in [#37](https://github.com/ZzzM/CalendarX/pull/37)
+- Support for displaying date intervals
+
+### Changed
+- Refactored shortcut key implementation logic
+- Updated week number display on the calendar view
+- Improved menu bar behavior and appearance
+
+### Security
+- Bump [Sparkle](https://github.com/sparkle-project/Sparkle) from `2.8.1` to `2.9.6`
+- Update GitHub Actions workflows
+---
+
 ## 2.3.8 beta 2 - 2025-11-30
 
 ### Added

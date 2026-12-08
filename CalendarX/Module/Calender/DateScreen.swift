@@ -29,26 +29,25 @@ struct DateScreen: View {
         VStack(spacing: 10) {
             TitleView {
                 VStack {
-                    Text(appDate, style: .date)
-                    Text(
-                        appDate.weekOfYearTitle(
-                            calendar: calendar,
-                            locale: appStore.locale
-                        )
-                    )
-                    .font(.body)
+                    Text(appDate.full(locale: appStore.locale))
+                        .font(.title3)
+
+                    if let interval = calendar.relativeDays(end: appDate) {
+                        Text("\(appDate.lunarYearTitle)\(appDate.lunarDateTitle)(")
+                            + Text(L10n.Date.relativeDays(interval: interval))
+                            + Text("), ")
+                            + Text(L10n.Date.weekOfYear(text: appDate.weekOfYear(calendar: calendar)))
+                    }
+
                 }
+                .font(.footnote)
 
             } leftItems: {
                 ScacleImageButton(image: .backward) {
                     router.pop()
                 }
             } rightItems: {
-                VStack(alignment: .trailing) {
-                    Text(appDate.lunarYearTitle)
-                    Text(appDate.lunarDateTitle)
-                }
-                .font(.footnote)
+                EmptyView()
             }
 
             FestivalsView(festivals: festivals) { festival in

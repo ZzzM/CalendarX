@@ -35,7 +35,6 @@ struct UpdateScreen: View {
         }
     }
 
-
     init(updater: Updater) {
         self.automaticallyChecksForUpdates = updater.automaticallyChecksForUpdates
         self.includeBetaChannel = updater.includeBetaChannel
@@ -69,7 +68,6 @@ struct UpdateScreen: View {
                 updater.checkForUpdates()
             }
 
-
         }
         .frame(height: .mainHeight, alignment: .top)
         .padding()
@@ -97,16 +95,20 @@ extension UpdateScreen {
             }
         }
 
-        Toggle(isOn: isOn) { Text(L10n.Updater.auto).font(.title3) }
-            .checkboxStyle()
-            .onAppear {
-                Task {
-                    if await authorizer.allowNotifications { return }
-                    if automaticallyChecksForUpdates {
-                        automaticallyChecksForUpdates.toggle()
-                    }
+        Toggle(isOn: isOn) {
+            Text(L10n.Updater.auto)
+                .font(.title3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
+        .onAppear {
+            Task {
+                if await authorizer.allowNotifications { return }
+                if automaticallyChecksForUpdates {
+                    automaticallyChecksForUpdates.toggle()
                 }
             }
+        }
     }
 
     private var betaRow: some View {
@@ -119,12 +121,13 @@ extension UpdateScreen {
                     includeBetaChannel = $0
                 }
             )
-        ) { Text(L10n.Updater.beta).font(.title3) }
-        .checkboxStyle()
+        ) {
+            Text(L10n.Updater.beta)
+                .font(.title3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
     }
-
-    
-
 
     private var versionRow: some View {
         SettingsRow(
@@ -136,7 +139,7 @@ extension UpdateScreen {
             action: {}
         )
     }
-    
+
     @ViewBuilder
     private var buildRow: some View {
         SettingsRow(
@@ -148,7 +151,7 @@ extension UpdateScreen {
             action: {}
         )
     }
- 
+
     private var osRow: some View {
         SettingsRow(
             title: "macOS",

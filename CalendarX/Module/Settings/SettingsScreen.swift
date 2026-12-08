@@ -95,8 +95,12 @@ extension SettingsScreen {
     @ViewBuilder
     var launchRow: some View {
         if #available(macOS 13.0, *) {
-            Launcher.Toggle { Text(L10n.Settings.launchAtLogin).font(.title3) }
-                .checkboxStyle()
+            Launcher.Toggle {
+                Text(L10n.Settings.launchAtLogin)
+                    .font(.title3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .toggleStyle(.switch)
         } else {
             EmptyView()
         }

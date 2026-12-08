@@ -27,7 +27,6 @@ class Updater: NSObject {
     @AppStorage(AppStorageKey.includeBetaChannel, store: .group)
     var includeBetaChannel = false
 
-
     var automaticallyChecksForUpdates: Bool {
         get {
             updaterController.updater.automaticallyChecksForUpdates
@@ -49,14 +48,15 @@ class Updater: NSObject {
     }
 }
 
-extension Updater: @preconcurrency SPUUpdaterDelegate {
+
+extension Updater: SPUUpdaterDelegate {
+
     public func allowedChannels(for updater: SPUUpdater) -> Set<String> {
-        includeBetaChannel ? ["beta"]:[]
+        includeBetaChannel ? ["beta"] : []
     }
 }
 
-
-extension Updater: @preconcurrency SPUStandardUserDriverDelegate {
+extension Updater: @MainActor SPUStandardUserDriverDelegate {
 
     var supportsGentleScheduledUpdateReminders: Bool { true }
 
@@ -73,7 +73,7 @@ extension Updater: @preconcurrency SPUStandardUserDriverDelegate {
         state: SPUUserUpdateState
     ) {
         if state.userInitiated { return }
-        let version = "\(update.displayVersionString)(\(update.versionString))"
+        let version = update.title ?? "\(update.displayVersionString)(\(update.versionString))"
         let title = L10n.Updater.title(locale: appStore.locale)
         let body = L10n.Updater.body(locale: appStore.locale, version: version)
         let content = UNMutableNotificationContent()

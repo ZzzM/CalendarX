@@ -8,7 +8,7 @@
 import Foundation
 
 extension Calendar {
-    
+
     public func generateDates(for date: Date) -> [Date] {
         var dates: [Date] = []
 
@@ -50,18 +50,25 @@ extension Calendar {
 
         return dates
     }
+
+    public func relativeDays(start startDate: Date = .init(), end endDate: Date) -> Int? {
+        dateComponents(
+            [.day],
+            from: startOfDay(for: startDate),
+            to: startOfDay(for: endDate)
+        ).day
+
+    }
 }
 
 extension AppEventStore {
 
-   
     public func generateEventsMap(_ dates: [AppDate]) -> [String: [AppEvent]] {
         guard dates.isNotEmpty, allowFullAccessToEvents else { return [:] }
         let events = fetchEvents(with: dates.first!, end: dates.last!)
         return .init(grouping: events, by: \.eventsKey)
     }
 
-    
     private var allowFullAccessToEvents: Bool {
         if #available(macOS 14.0, *) {
             Self.authorizationStatus(for: .event) == .fullAccess

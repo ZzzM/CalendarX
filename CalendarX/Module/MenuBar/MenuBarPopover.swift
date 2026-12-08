@@ -51,6 +51,7 @@ class MenubarPopover: NSPopover {
 extension MenubarPopover {
 
     func startEventMonitor() {
+    
         eventMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
             guard let self else { return }
             guard isShown else { return }

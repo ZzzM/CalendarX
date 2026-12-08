@@ -31,7 +31,8 @@ enum MenubarIcon: String, Codable, Hashable, CaseIterable {
 
     var size: NSSize {
         switch self {
-        case .md, .lmld, .wd: .init(width: 22, height: 20)
+        case .md: .init(width: 19, height: 19)
+        case .lmld, .wd: .init(width: 22, height: 22)
         case .n: .init(width: 24, height: 22)
         default: .init(width: 22, height: 20)
         }
@@ -85,20 +86,24 @@ enum MenubarIcon: String, Codable, Hashable, CaseIterable {
     private func drawTextImge(locale: Locale, date: Date) -> NSImage {
         let title =
             switch self {
-            case .md: date.sm(locale: locale)
+            case .md: date.month.description
             case .wd: date.e(locale: locale)
             default: date.lm
             }
 
         let titleFont: NSFont =
             switch self {
-            case .md, .wd: .monospacedSystemFont(ofSize: 10, weight: .bold)
-            default: .monospacedSystemFont(ofSize: 9.5, weight: .bold)
+            case .md: .monospacedDigitSystemFont(ofSize: 10, weight: .bold)
+            case .wd: .monospacedSystemFont(ofSize: 9, weight: .bold)
+            case .lmld: .monospacedSystemFont(ofSize: 9, weight: .bold)
+            default: .monospacedDigitSystemFont(ofSize: 9.5, weight: .bold)
             }
         
         let titleOffset: CGFloat =
             switch self {
-            case .md, .wd: -1
+            case .md: -1
+            case .wd: -0.5
+            case .lmld: 0
             default: -0.5
             }
 
@@ -110,13 +115,17 @@ enum MenubarIcon: String, Codable, Hashable, CaseIterable {
 
         let subtitleFont: NSFont =
             switch self {
-            case .md, .wd: .monospacedSystemFont(ofSize: 10, weight: .bold)
-            default: .monospacedSystemFont(ofSize: 9.5, weight: .bold)
+            case .md: .monospacedDigitSystemFont(ofSize: 10, weight: .bold)
+            case .wd: .monospacedDigitSystemFont(ofSize: 10, weight: .bold)
+            case .lmld: .monospacedSystemFont(ofSize: 9, weight: .bold)
+            default: .monospacedDigitSystemFont(ofSize: 9.5, weight: .bold)
             }
 
         let subtitleOffset: CGFloat =
             switch self {
-            case .md, .wd: -1
+            case .md: -1.5
+            case .wd: -1
+            case .lmld: 0
             default: -0.5
             }
         

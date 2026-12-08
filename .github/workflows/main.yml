@@ -8,7 +8,6 @@ on:
       
 env:
   SPARKLE_KEY: ${{ secrets.SPARKLE_KEY }}
-  PERSONAL_TOKEN: ${{ secrets.PERSONAL_TOKEN }}
   BARK_KEY: ${{ secrets.BARK_KEY }}
   BARK_HOST: ${{ secrets.BARK_HOST }}
 
@@ -18,7 +17,7 @@ jobs:
     runs-on: macos-15
     steps:
 
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
@@ -27,7 +26,7 @@ jobs:
         fastlane create_dmg
 
     - name: Release
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v3
       if: startsWith(github.ref, 'refs/tags/')
       with:
         body_path: ${{ env.LOG_PATH }}
@@ -37,18 +36,19 @@ jobs:
         prerelease: ${{ contains(env.APP_TAG_NAME, 'beta') }}
 
     - name: Deploy
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       if: startsWith(github.ref, 'refs/tags/')
       with:
-        github-token: ${{ env.PERSONAL_TOKEN }}
         script: |
-          github.rest.repos.requestPagesBuild({
-            owner: context.repo.owner,
+          const response = await github.rest.repos.requestPagesBuild({
+              owner: context.repo.owner,
               repo: context.repo.repo,
-            })
+          });
+
+          console.log(`GitHub Pages build requested: ${response.status}`);
 
     - name: Bark
-      uses: shink/bark-action@v2
+      uses: shink/bark-action@v3
       if: success() || failure()
       with:
         key: ${{ env.BARK_KEY }}

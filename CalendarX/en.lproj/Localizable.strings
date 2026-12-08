@@ -53,6 +53,13 @@
 "date.allDay" = "All Day";
 "date.events" = "Calendar events";
 "date.noEvents" = "No calendar events";
+"date.weekOfYear %@" = "Week %@";
+
+"date.yesterday" = "Yesterday";
+"date.today" = "Today";
+"date.tomorrow" = "Tomorrow";
+"date.past %@" = "%@ days ago";
+"date.future %@" = "In %@ days";
 
 "updater.title" = "A new update is available 🎉";
 "updater.body" = "Version %@ is now available";
