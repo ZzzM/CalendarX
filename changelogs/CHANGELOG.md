@@ -1,4 +1,4 @@
-## 2.3.8 beta 3 - 2026-12-08
+## 2.3.8 beta 3 - 2026-12-09
 
 ### Added
 - Chinese statutory holidays in 2027 by @lanjuzi in [#37](https://github.com/ZzzM/CalendarX/pull/37)
